@@ -7,38 +7,27 @@ namespace HotelApp.W.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly IReservaBL _reservaBL;
-        private readonly IHabitacionBL _habitacionBL;
-        private readonly IClienteBL _clienteBL;
-        private readonly IEmpleadoBL _empleadoBL;
+        private readonly IDashboardBL _dashboardBL;
 
-        public HomeController(IReservaBL reservaBL, IHabitacionBL habitacionBL, IClienteBL clienteBL, IEmpleadoBL empleadoBL)
+        public HomeController(IDashboardBL dashboardBL)
         {
-            _reservaBL = reservaBL;
-            _habitacionBL = habitacionBL;
-            _clienteBL = clienteBL;
-            _empleadoBL = empleadoBL;
+            _dashboardBL = dashboardBL;
         }
 
-        /// <summary>Panel de inicio con indicadores del hotel y las próximas reservas.</summary>
+        /// <summary>Panel de inicio: el controlador solo traduce el resumen a la vista.</summary>
         public async Task<IActionResult> Index()
         {
-            var reservas = await _reservaBL.ObtenerTodosAsync();
-            var habitaciones = await _habitacionBL.GetAllAsync();
+            var resumen = await _dashboardBL.ObtenerResumenAsync();
 
             var modelo = new InicioViewModel
             {
-                Reservas = reservas.Count,
-                Habitaciones = habitaciones.Count,
-                HabitacionesDisponibles = habitaciones.Count(h => h.Disponible),
-                Clientes = (await _clienteBL.GetAllAsync()).Count,
-                Empleados = (await _empleadoBL.GetAllAsync()).Count,
-                IngresosReservados = reservas.Sum(r => r.Total),
-                ProximasReservas = reservas
-                    .Where(r => r.FechaSalida.Date >= DateTime.Today)
-                    .OrderBy(r => r.FechaEntrada)
-                    .Take(5)
-                    .ToList(),
+                Reservas = resumen.Reservas,
+                Habitaciones = resumen.Habitaciones,
+                HabitacionesDisponibles = resumen.HabitacionesDisponibles,
+                Clientes = resumen.Clientes,
+                Empleados = resumen.Empleados,
+                IngresosReservados = resumen.IngresosReservados,
+                ProximasReservas = resumen.ProximasReservas,
             };
 
             return View(modelo);

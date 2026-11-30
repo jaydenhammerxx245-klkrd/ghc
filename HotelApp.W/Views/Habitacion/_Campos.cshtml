@@ -38,14 +38,28 @@
 
     <div class="col-md-4 mb-3">
         <label asp-for="Tipo" class="form-label">Tipo</label>
-        <input asp-for="Tipo" class="form-control" placeholder="Doble, Suite…" />
+        <select asp-for="Tipo" class="form-select">
+            <option value="@HotelManagement.Entities.TipoHabitacionValor.SinDefinir">—</option>
+            @foreach (var valor in System.Enum.GetValues<HotelManagement.Entities.TipoHabitacionValor>().Where(v => v != HotelManagement.Entities.TipoHabitacionValor.SinDefinir))
+            {
+                <option value="@valor">@valor</option>
+            }
+        </select>
+        <span asp-validation-for="Tipo" class="text-danger"></span>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-4 mb-3">
         <label asp-for="Estado" class="form-label">Estado</label>
-        <input asp-for="Estado" class="form-control" placeholder="Libre, Mantenimiento…" />
+        <select asp-for="Estado" class="form-select">
+            <option value="@HotelManagement.Entities.EstadoHabitacion.SinDefinir">—</option>
+            @foreach (var valor in System.Enum.GetValues<HotelManagement.Entities.EstadoHabitacion>().Where(v => v != HotelManagement.Entities.EstadoHabitacion.SinDefinir))
+            {
+                <option value="@valor">@valor</option>
+            }
+        </select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
     </div>
 
     <div class="col-md-4 mb-3 form-check mt-4 ms-3">

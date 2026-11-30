@@ -32,12 +32,12 @@
 
         <p>
             <strong>Tipo:</strong>
-            @Model.Tipo
+            @(Model.Tipo == HotelManagement.Entities.TipoHabitacionValor.SinDefinir ? "—" : Model.Tipo.ToString())
         </p>
 
         <p>
             <strong>Estado:</strong>
-            @Model.Estado
+            @(Model.Estado == HotelManagement.Entities.EstadoHabitacion.SinDefinir ? "—" : Model.Estado.ToString())
         </p>
 
         <p>

@@ -1,106 +1,35 @@
 ﻿using HotelManagement.BL.Interfaces;
 using HotelManagement.Entities;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HotelApp.W.Controllers
 {
-    public class PisoController : Controller
+    public sealed class PisoController : CrudControllerBase<Piso>
     {
-        private readonly IPisoBL _pisoBL;
         private readonly IBuildBL _buildBL;
 
         public PisoController(IPisoBL pisoBL, IBuildBL buildBL)
+            : base(new CrudMvcDelegados<Piso>(
+                pisoBL.ObtenerTodosAsync,
+                pisoBL.ObtenerPorIdAsync,
+                p => pisoBL.CrearAsync(p),
+                p => pisoBL.ActualizarAsync(p),
+                pisoBL.EliminarAsync,
+                p => $"el piso \"{p.Nombre}\""))
         {
-            _pisoBL = pisoBL;
             _buildBL = buildBL;
         }
 
-        // Llena el desplegable de bloques que usan las vistas Create/Edit.
-        private async Task CargarBuildsAsync(int? seleccionado = null)
+        protected override async Task CargarListasAsync(Piso? entidad)
         {
             var builds = await _buildBL.ObtenerTodosAsync();
-            ViewBag.Builds = new SelectList(builds, nameof(Build.IdBuild), nameof(Build.Nombre), seleccionado);
+            ViewBag.Builds = new SelectList(builds, nameof(Build.IdBuild), nameof(Build.Nombre), entidad?.IdBuild);
         }
 
-        public async Task<IActionResult> Index()
+        protected override async Task CargarIndexAsync()
         {
-            var pisos = await _pisoBL.ObtenerTodosAsync();
-            return View(pisos);
-        }
-
-        public async Task<IActionResult> Details(int id)
-        {
-            var piso = await _pisoBL.ObtenerPorIdAsync(id);
-
-            if (piso == null)
-                return NotFound();
-
-            return View(piso);
-        }
-
-        public async Task<IActionResult> Create()
-        {
-            await CargarBuildsAsync();
-            return View();
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Piso piso)
-        {
-            if (ModelState.IsValid)
-            {
-                await _pisoBL.CrearAsync(piso);
-                return RedirectToAction(nameof(Index));
-            }
-
-            await CargarBuildsAsync(piso.IdBuild);
-            return View(piso);
-        }
-
-        public async Task<IActionResult> Edit(int id)
-        {
-            var piso = await _pisoBL.ObtenerPorIdAsync(id);
-
-            if (piso == null)
-                return NotFound();
-
-            await CargarBuildsAsync(piso.IdBuild);
-            return View(piso);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Piso piso)
-        {
-            if (ModelState.IsValid)
-            {
-                await _pisoBL.ActualizarAsync(piso);
-                return RedirectToAction(nameof(Index));
-            }
-
-            await CargarBuildsAsync(piso.IdBuild);
-            return View(piso);
-        }
-
-        public async Task<IActionResult> Delete(int id)
-        {
-            var piso = await _pisoBL.ObtenerPorIdAsync(id);
-
-            if (piso == null)
-                return NotFound();
-
-            ViewBag.Descripcion = $"el piso \"{piso.Nombre}\"";
-            return View("ConfirmDelete", id);
-        }
-
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            await _pisoBL.EliminarAsync(id);
-            return RedirectToAction(nameof(Index));
+            var hoteles = await _buildBL.ObtenerTodosAsync();
+            ViewBag.Hoteles = hoteles.ToDictionary(h => h.IdBuild, h => h.Nombre);
         }
     }
 }

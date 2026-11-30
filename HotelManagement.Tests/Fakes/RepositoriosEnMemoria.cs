@@ -53,6 +53,12 @@ namespace HotelManagement.Tests.Fakes
     public class HabitacionRepositorioFalso()
         : RepositorioEnMemoria<Habitacion>(h => h.IdHabitacion, (h, id) => h.IdHabitacion = id), IHabitacionRepositorio;
 
+    public class TipoHabitacionRepositorioFalso()
+        : RepositorioEnMemoria<TipoHabitacion>(t => t.IdTipoHabitacion, (t, id) => t.IdTipoHabitacion = id), ITipoHabitacionRepositorio;
+
+    public class EmpleadoRepositorioFalso()
+        : RepositorioEnMemoria<Empleado>(e => e.IdEmpleado, (e, id) => e.IdEmpleado = id), IEmpleadoRepositorio;
+
     public class ReservaRepositorioFalso()
         : RepositorioEnMemoria<Reserva>(r => r.IdReserva, (r, id) => r.IdReserva = id), IReservaRepositorio
     {

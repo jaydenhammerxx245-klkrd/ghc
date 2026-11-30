@@ -4,19 +4,21 @@
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SEED_DEMO": "true"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "http://localhost:5280"
+      "applicationUrl": "http://localhost:5290"
     },
     "https": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SEED_DEMO": "true"
       },
       "dotnetRunMessages": true,
-      "applicationUrl": "https://localhost:7209;http://localhost:5280"
+      "applicationUrl": "https://localhost:7209;http://localhost:5290"
     },
     "Container (Dockerfile)": {
       "commandName": "Docker",
@@ -24,7 +26,8 @@
       "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
       "environmentVariables": {
         "ASPNETCORE_HTTPS_PORTS": "8081",
-        "ASPNETCORE_HTTP_PORTS": "8080"
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "SEED_DEMO": "true"
       },
       "publishAllPorts": true,
       "useSSL": true
@@ -33,7 +36,8 @@
       "commandName": "IISExpress",
       "launchBrowser": true,
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SEED_DEMO": "true"
       }
     }
   },
@@ -42,7 +46,7 @@
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
-      "applicationUrl": "http://localhost:51659/",
+      "applicationUrl": "http://localhost:5290",
       "sslPort": 44384
     }
   }

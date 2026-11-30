@@ -1,6 +1,6 @@
 # Desarrollo de la capa de API — Hotel Crown
 
-Rama: `refactor/capa-api-y-desacoplamiento` · Documentación interactiva: `http://localhost:5280/swagger`
+Rama: `refactor/capa-api-y-desacoplamiento` · Documentación interactiva: `http://localhost:5290/swagger`
 
 ---
 
@@ -103,7 +103,7 @@ cd HotelApp.W
 dotnet run --launch-profile http
 ```
 
-- **Swagger:** abrir `http://localhost:5280/swagger`, elegir un endpoint → *Try it out* → *Execute*.
+- **Swagger:** abrir `http://localhost:5290/swagger`, elegir un endpoint → *Try it out* → *Execute*.
 - **Archivo `.http`:** `HotelApp.W/HotelApp.W.http` contiene una petición lista para cada endpoint (Visual Studio o la extensión *REST Client* de VS Code).
 - **Script de demostración:** `powershell -ExecutionPolicy Bypass -File docs\demo-api.ps1 -Pausar` recorre los 35 endpoints en orden (57 llamadas), mostrando método, cuerpo, código HTTP y respuesta, y espera *Enter* entre pasos (ideal para grabar el video).
 

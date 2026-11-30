@@ -9,7 +9,7 @@
   (así los ids coinciden con los de este script).
 #>
 param(
-    [string]$Base = "http://localhost:5280/api",
+    [string]$Base = "http://localhost:5290/api",
     [switch]$Pausar
 )
 

@@ -28,8 +28,10 @@ namespace HotelManagement.Entities
         [Display(Name = "Precio de lista")]
         public decimal Precio { get; set; }
 
-        public string Tipo { get; set; } = string.Empty;
+        [Display(Name = "Tipo")]
+        public TipoHabitacionValor Tipo { get; set; } = TipoHabitacionValor.SinDefinir;
 
-        public string Estado { get; set; } = string.Empty;
+        [Display(Name = "Estado")]
+        public EstadoHabitacion Estado { get; set; } = EstadoHabitacion.SinDefinir;
     }
 }
