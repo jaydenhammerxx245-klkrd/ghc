@@ -6,7 +6,8 @@ La solución está organizada como una **arquitectura orientada al dominio (cebo
 
 ## Arquitectura
 
-![Arquitectura cebolla](https://raw.githubusercontent.com/jaydenhammerxx245-klkrd/Crown-Funcional/main/docs/evidencias/capturas/arquitectura-cebolla.svg)
+<img width="1900" height="951" alt="image" src="https://github.com/user-attachments/assets/d33a9273-afa1-450e-8db5-0ef164122c27" />
+
 
 Detalle y diagrama Mermaid en [04-Arquitectura-Cebolla.md](docs/04-Arquitectura-Cebolla.md).
 
