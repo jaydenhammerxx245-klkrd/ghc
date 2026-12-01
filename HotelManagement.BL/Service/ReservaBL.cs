@@ -1,6 +1,8 @@
-﻿using HotelManagement.BL.Interfaces;
+﻿using HotelManagement.BL.Eventos;
+using HotelManagement.BL.Interfaces;
 using HotelManagement.BL.Repositorios;
 using HotelManagement.Entities;
+using HotelManagement.Entities.Eventos;
 
 namespace HotelManagement.BL.Services
 {
@@ -13,15 +15,18 @@ namespace HotelManagement.BL.Services
         private readonly IReservaRepositorio _reservas;
         private readonly IHabitacionRepositorio _habitaciones;
         private readonly IClienteRepositorio _clientes;
+        private readonly IPublicadorEventosDominio _eventos;
 
         public ReservaBL(
             IReservaRepositorio reservas,
             IHabitacionRepositorio habitaciones,
-            IClienteRepositorio clientes)
+            IClienteRepositorio clientes,
+            IPublicadorEventosDominio? eventos = null)
         {
             _reservas = reservas;
             _habitaciones = habitaciones;
             _clientes = clientes;
+            _eventos = eventos ?? PublicadorEventosNulo.Instancia;
         }
 
         public Task<List<Reserva>> ObtenerTodosAsync() => _reservas.ObtenerTodosAsync();
@@ -33,6 +38,9 @@ namespace HotelManagement.BL.Services
             reserva.IdReserva = 0;
             await ValidarYCalcularAsync(reserva, exigirDisponible: true);
             await _reservas.AgregarAsync(reserva);
+
+            // El evento se publica solo cuando la reserva ya pasó las reglas y quedó guardada.
+            await _eventos.PublicarAsync(EventosDeReserva.Creada(reserva));
         }
 
         public async Task<bool> ActualizarAsync(Reserva reserva)
@@ -45,10 +53,26 @@ namespace HotelManagement.BL.Services
             // como no disponible; la disponibilidad solo se exige si cambia de habitación.
             var cambiaDeHabitacion = existente.IdHabitacion != reserva.IdHabitacion;
             await ValidarYCalcularAsync(reserva, exigirDisponible: cambiaDeHabitacion);
-            return await _reservas.ActualizarAsync(reserva.IdReserva, reserva);
+
+            if (!await _reservas.ActualizarAsync(reserva.IdReserva, reserva))
+                return false;
+
+            await _eventos.PublicarAsync(EventosDeReserva.Modificada(reserva));
+            return true;
         }
 
-        public Task<bool> EliminarAsync(int id) => _reservas.EliminarAsync(id);
+        public async Task<bool> EliminarAsync(int id)
+        {
+            var existente = await _reservas.ObtenerPorIdAsync(id);
+
+            if (!await _reservas.EliminarAsync(id))
+                return false;
+
+            if (existente != null)
+                await _eventos.PublicarAsync(EventosDeReserva.Cancelada(existente));
+
+            return true;
+        }
 
         /// <summary>
         /// Reglas de negocio de una reserva:

@@ -1,5 +1,7 @@
 using HotelApp.W.Models;
+using HotelApp.W.Eventos;
 using HotelManagement.API;
+using HotelManagement.BL.Eventos;
 using HotelManagement.BL.Interfaces;
 using HotelManagement.BL.Services;
 using HotelManagement.DAL.Context;
@@ -41,6 +43,7 @@ public partial class Program {
         builder.Services.AddScoped<ITipoHabitacionRepositorio, TipoHabitacionRP>();
 
         // BL
+        builder.Services.AddScoped<IPublicadorEventosDominio, PublicadorEventosRegistro>();
         builder.Services.AddScoped<IEmpleadoBL, EmpleadoBL>();
         builder.Services.AddScoped<IPisoBL, PisoBL>();
         builder.Services.AddScoped<IBuildBL, BuildBL>();
