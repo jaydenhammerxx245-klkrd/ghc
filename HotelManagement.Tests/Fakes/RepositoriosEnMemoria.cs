@@ -1,7 +1,7 @@
 using HotelManagement.BL.Repositorios;
 using HotelManagement.Entities;
 
-namespace HotelManagement.Tests.Fakes
+namespace HotelManagement.Tests.Test
 {
     /// <summary>
     /// Repositorio falso en memoria: sustituye a la base de datos en las pruebas.
