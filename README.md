@@ -21,12 +21,7 @@ Detalle y diagrama Mermaid en [04-Arquitectura-Cebolla.md](docs/04-Arquitectura-
 | Salidas de compilación, pruebas y llamadas a la API | [docs/evidencias](https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional/tree/main/docs/evidencias) |
 | Descargar todo el proyecto | [ZIP de la rama main](https://github.com/jaydenhammerxx245-klkrd/Crown-Funcional/archive/refs/heads/main.zip) |
 
-Enlaces directos de descarga (sin visor):
 
-- https://raw.githubusercontent.com/jaydenhammerxx245-klkrd/Crown-Funcional/main/docs/01-Diagnostico-y-Propuesta.pdf
-- https://raw.githubusercontent.com/jaydenhammerxx245-klkrd/Crown-Funcional/main/docs/02-Evidencias-de-Verificacion.pdf
-- https://raw.githubusercontent.com/jaydenhammerxx245-klkrd/Crown-Funcional/main/docs/03-Capa-de-API.pdf
-- https://raw.githubusercontent.com/jaydenhammerxx245-klkrd/Crown-Funcional/main/docs/04-Arquitectura-Cebolla.pdf
 
 ## Interfaz
 
