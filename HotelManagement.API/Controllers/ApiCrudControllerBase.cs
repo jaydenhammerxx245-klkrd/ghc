@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HotelManagement.API.Controllers
 {
-    /// <summary>
+     
     /// Operaciones CRUD compartidas por las 8 APIs. Cada controlador concreto solo aporta
     /// sus delegados (BL) y las excepciones de reglas de negocio que quiere traducir.
-    /// </summary>
+   
     public sealed record CrudApiDelegados<TEntity, TResponse>(
         Func<Task<List<TEntity>>> ObtenerTodos,
         Func<int, Task<TEntity?>> ObtenerPorId,
